@@ -13,8 +13,10 @@ FASE_WARNA = {"A_HIJAU": "#22c55e", "A_KUNING": "#facc15", "MERAH_KE_B": "#ef444
 # ---------------------------------------------------------------- CSS
 CSS = """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap');
-html, body, [class*="st-"], .stApp {font-family:'Barlow','Segoe UI',sans-serif;}
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+html {font-size:18px;}
+/* jangan timpa font ikon bawaan Streamlit */
+.stApp, .stApp p, .stApp label, .stApp input, .stApp button {font-family:'Plus Jakarta Sans','Segoe UI',sans-serif;}
 .stApp {background:linear-gradient(180deg,#0b0f14 0%,#151a21 60%,#0f1318 100%);}
 .block-container {padding-top:2rem; max-width:1250px;}
 header[data-testid="stHeader"] {background:transparent;}
@@ -22,10 +24,10 @@ header[data-testid="stHeader"] {background:transparent;}
 /* ===== Banner jalan ===== */
 .banner {position:relative; overflow:hidden; border-radius:18px; background:linear-gradient(135deg,#1f2937,#111827);
  border:2px solid #facc15; padding:18px 26px 74px; margin-bottom:18px; box-shadow:0 8px 30px rgba(0,0,0,.45);}
-.banner .ttl {font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:2.4rem; letter-spacing:.08em;
+.banner .ttl {font-family:'Plus Jakarta Sans','Segoe UI',sans-serif; font-weight:700; font-size:2.3rem; letter-spacing:.02em;
  text-transform:uppercase; color:#fff; line-height:1.1;}
 .banner .ttl em {color:#facc15; font-style:normal;}
-.banner .sub {color:#9ca3af; margin-top:4px;}
+.banner .sub {color:#f3f4f6; margin-top:8px; font-size:1.05rem; font-weight:500;}
 .banner .road {position:absolute; left:0; right:0; bottom:0; height:56px; background:#0d0d10; border-top:4px solid #d1d5db;}
 .banner .road::before {content:""; position:absolute; left:0; right:0; top:50%; height:4px; margin-top:-2px;
  background:repeating-linear-gradient(90deg,#facc15 0 28px,transparent 28px 56px); animation:dash 1s linear infinite;}
@@ -38,23 +40,24 @@ header[data-testid="stHeader"] {background:transparent;}
 
 /* ===== Papan petunjuk (judul bagian) ===== */
 .sign {display:inline-block; background:#166534; color:#fff; border:3px solid #fff; outline:3px solid #166534;
- border-radius:8px; padding:3px 16px; margin:22px 0 10px; font-family:'Barlow Condensed',sans-serif;
- font-weight:600; font-size:1.15rem; letter-spacing:.07em; text-transform:uppercase;}
+ border-radius:8px; padding:3px 16px; margin:22px 0 10px; font-family:'Plus Jakarta Sans','Segoe UI',sans-serif;
+ font-weight:800; font-size:1.1rem; letter-spacing:.03em; text-transform:uppercase;}
 
 /* ===== Kartu angka seperti rambu ===== */
 [data-testid="stMetric"] {background:#1f2937; border:2px solid #374151; border-left:6px solid #facc15;
  border-radius:12px; padding:12px 16px; transition:transform .2s, border-color .2s, box-shadow .2s;}
 [data-testid="stMetric"]:hover {transform:translateY(-3px); border-color:#facc15; box-shadow:0 6px 18px rgba(250,204,21,.18);}
-[data-testid="stMetricValue"] {font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:2rem;}
-[data-testid="stMetricLabel"] p {color:#9ca3af; text-transform:uppercase; letter-spacing:.05em; font-size:.78rem;}
+[data-testid="stMetricValue"] {font-family:'Plus Jakarta Sans','Segoe UI',sans-serif; font-weight:700; font-size:2rem;}
+[data-testid="stMetricLabel"] p {color:#e5e7eb; font-weight:600; font-size:.95rem;}
 
 /* ===== Tab, tombol, expander ===== */
-.stTabs [data-baseweb="tab-list"] {gap:8px; border-bottom:3px dashed #4b5563;}
-.stTabs [data-baseweb="tab"] {background:#1f2937; border-radius:10px 10px 0 0; padding:8px 20px;}
-.stTabs [data-baseweb="tab"] p {font-weight:600;}
-.stTabs [aria-selected="true"] {background:#facc15;}
-.stTabs [aria-selected="true"] p {color:#111827;}
-.stTabs [data-baseweb="tab-highlight"], .stTabs [data-baseweb="tab-border"] {display:none;}
+.stTabs [role="tablist"] {gap:10px; border-bottom:3px dashed #4b5563; padding-bottom:8px;}
+.stTabs [role="tab"] {background:#1f2937; border-radius:10px; padding:8px 22px; height:auto; transition:transform .15s, background .2s;}
+.stTabs [role="tab"]:hover {transform:translateY(-2px); background:#374151;}
+.stTabs [role="tab"] p {font-weight:700; font-size:1.05rem; color:#f3f4f6;}
+.stTabs [role="tab"][aria-selected="true"] {background:#facc15;}
+.stTabs [role="tab"][aria-selected="true"] p {color:#111827;}
+.stTabs [data-baseweb="tab-highlight"], .stTabs [data-baseweb="tab-border"], .stTabs .react-aria-SelectionIndicator {display:none;}
 .stButton > button, .stDownloadButton > button {border-radius:10px; font-weight:600; transition:transform .15s;}
 .stButton > button:hover {transform:translateY(-2px);}
 .stButton > button[kind="primary"], button[data-testid="stBaseButton-primary"] {background:#facc15; color:#111827; border:none; font-weight:700;}
@@ -91,7 +94,7 @@ header[data-testid="stHeader"] {background:transparent;}
 @keyframes driveB {from {left:104%;} to {left:-8%;}}
 .scene .tl {position:absolute; top:12px; display:flex; align-items:center; gap:6px; background:#0b0b0e;
  padding:5px 9px; border-radius:12px; border:2px solid #6b7280; z-index:4;}
-.scene .tl b {color:#fff; font:700 13px 'Barlow Condensed',sans-serif; letter-spacing:.05em;}
+.scene .tl b {color:#fff; font:800 16px 'Plus Jakarta Sans',sans-serif; letter-spacing:.05em;}
 .scene .tl i {display:block; width:16px; height:16px; border-radius:50%; opacity:.15; transition:opacity .3s, box-shadow .3s;}
 .scene .tl i.r {background:#ef4444;} .scene .tl i.y {background:#facc15;} .scene .tl i.g {background:#22c55e;}
 .scene .tl i.r.on {opacity:1; box-shadow:0 0 14px 3px #ef4444;}
@@ -109,13 +112,17 @@ header[data-testid="stHeader"] {background:transparent;}
 .info {display:flex; gap:12px; align-items:stretch; margin-top:12px; flex-wrap:wrap;}
 .info .box {flex:1; min-width:200px; background:#1f2937; border:2px solid #374151; border-radius:12px; padding:10px 14px;}
 .info .box.mid {flex:2; min-width:280px;}
-.info .lbl {color:#9ca3af; font-size:.75rem; text-transform:uppercase; letter-spacing:.06em;}
-.info .val {font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:1.5rem; color:#fff;}
+.info .lbl {color:#e5e7eb; font-size:.95rem; font-weight:600;}
+.info .val {font-family:'Plus Jakarta Sans','Segoe UI',sans-serif; font-weight:700; font-size:1.5rem; color:#fff;}
 .info .tag {display:inline-block; padding:1px 10px; border-radius:999px; font-size:.8rem; font-weight:700; color:#111827; margin-left:6px;}
 .info .bar {height:12px; border-radius:7px; background:#0b0b0e; overflow:hidden; margin-top:8px;}
 .info .bar div {height:100%; border-radius:7px; transition:width 1s linear;}
 
-@media (prefers-reduced-motion:reduce) {* {animation:none !important;}}
+/* gerak tambahan: mobil bergetar saat menunggu, lampu aktif berdenyut */
+.scene:not(.go-a) .car.a.show, .scene:not(.go-b) .car.b.show {animation:idle .6s ease-in-out infinite; animation-delay:calc(var(--i) * -.17s);}
+@keyframes idle {50% {transform:translateY(-3px);}}
+.scene .tl i.on {animation:glow 1s ease-in-out infinite;}
+@keyframes glow {50% {filter:brightness(1.6); transform:scale(1.15);}}
 </style>
 """
 
@@ -192,7 +199,7 @@ def info_html(r, lama):
     target = max(float(r["target_s"]), 0.1)
     persen = min(lama / target, 1) * 100
     tengah = (f'<div class="box mid"><div class="lbl">Fase aktif</div><div class="val">{r["phase"].replace("_", " ")}'
-              f' <span style="color:#9ca3af;font-size:1rem">{min(lama, target):.1f} / {target:.1f} dtk</span></div>'
+              f' <span style="color:#d1d5db;font-size:1.05rem">{min(lama, target):.1f} / {target:.1f} dtk</span></div>'
               f'<div class="bar"><div style="width:{persen:.0f}%;background:{warna}"></div></div></div>')
     return f'<div class="info">{sisi("a")}{tengah}{sisi("b")}</div>'
 
@@ -200,7 +207,8 @@ def info_html(r, lama):
 # ---------------------------------------------------------------- grafik
 def tema(fig):
     fig.update_layout(template="plotly_dark", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,.18)",
-                      font=dict(color="#e5e7eb"), legend_title_text="")
+                      font=dict(family="Plus Jakarta Sans, Segoe UI, sans-serif", size=15, color="#f3f4f6"),
+                      legend_title_text="")
     return fig
 
 
@@ -325,6 +333,8 @@ def run(storage):
     st.set_page_config(page_title="Smart Traffic ESP32", page_icon="🚦", layout="wide")
     st.markdown(CSS, unsafe_allow_html=True)
     st.markdown(BANNER.format(nama=storage.nama), unsafe_allow_html=True)
+    if not st.toggle("Animasi", value=True):
+        st.markdown("<style>* {animation:none !important;}</style>", unsafe_allow_html=True)
     live, demo = st.tabs(["🛣️ Real-time", "🎮 Demo"])
 
     with live:
@@ -349,7 +359,7 @@ def run(storage):
         seed = st.number_input("Seed", 0, 999999, 42)
         data = simulate(int(seed))
         posisi = st.slider("Waktu simulasi (sampel ke-, 1 sampel = 0,5 detik)", 2, len(data), 120)
-        putar = st.toggle("Putar otomatis")
+        putar = st.toggle("Putar otomatis", value=True)
 
         @st.fragment(run_every=1 if putar else None)
         def panel_demo():
