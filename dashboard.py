@@ -1,4 +1,5 @@
 """Tampilan dashboard bertema jalan raya, dipakai bersama oleh app_local.py dan app_mysql.py."""
+import math
 import time
 import pandas as pd
 import plotly.express as px
@@ -118,6 +119,20 @@ header[data-testid="stHeader"] {background:transparent;}
 .info .bar {height:12px; border-radius:7px; background:#0b0b0e; overflow:hidden; margin-top:8px;}
 .info .bar div {height:100%; border-radius:7px; transition:width 1s linear;}
 
+/* ===== Kotak riwayat ala GitHub ===== */
+.kisi {background:#fff; border:1px solid #d0d7de; border-radius:10px; padding:14px 18px; margin-bottom:12px; color:#1f2328;}
+.kisi .judul {font-weight:700; margin-bottom:10px;}
+.kisi .gulir {overflow-x:auto;}
+.kisi .petak {display:grid; grid-template-columns:5.5rem repeat(var(--n),minmax(10px,1fr)); gap:3px; align-items:center; min-width:700px;}
+.kisi .jam {font-size:.75rem; white-space:nowrap; width:0;}
+.kisi .nama {font-size:.8rem; white-space:nowrap;}
+.kisi i {display:block; aspect-ratio:1; border-radius:3px;}
+.kisi .kaki {display:flex; justify-content:space-between; margin-top:10px; font-size:.8rem; color:#59636e;}
+.kisi .skala {display:flex; align-items:center; gap:4px;}
+.kisi .skala i {width:13px;}
+.kisi i.l0 {background:#ebedf0;} .kisi i.l1 {background:#9be9a8;} .kisi i.l2 {background:#40c463;}
+.kisi i.l3 {background:#30a14e;} .kisi i.l4 {background:#216e39;}
+
 /* gerak tambahan: mobil bergetar saat menunggu, lampu aktif berdenyut */
 .scene:not(.go-a) .car.a.show, .scene:not(.go-b) .car.b.show {animation:idle .6s ease-in-out infinite; animation-delay:calc(var(--i) * -.17s);}
 @keyframes idle {50% {transform:translateY(-3px);}}
@@ -212,6 +227,30 @@ def tema(fig):
     return fig
 
 
+def kisi_html(df, kolom=52):
+    """Riwayat saklar & pejalan sebagai kotak-kotak ala grafik kontribusi GitHub."""
+    detik = (df["waktu"] - df["waktu"].iloc[0]).dt.total_seconds()
+    lebar = max(int(detik.iloc[-1] // kolom) + 1, 1)  # detik per kotak
+    ke = (detik // lebar).astype(int)
+    sel = ['<span></span>']
+    for i in range(kolom):  # label waktu tiap 8 kotak
+        teks = (df["waktu"].iloc[0] + pd.Timedelta(seconds=i * lebar)).strftime("%H:%M:%S") if i % 8 == 0 else ""
+        sel.append(f'<span class="jam">{teks}</span>')
+    for nama, kunci in (("Saklar A", "sw_a"), ("Pejalan A", "occ_a"), ("Saklar B", "sw_b"), ("Pejalan B", "occ_b")):
+        porsi = df[kunci].groupby(ke).mean()
+        sel.append(f'<span class="nama">{nama}</span>')
+        for i in range(kolom):
+            v = porsi.get(i)
+            level = 0 if v is None else math.ceil(v * 4)
+            ket = "belum ada data" if v is None else f"aktif {v:.0%}"
+            sel.append(f'<i class="l{level}" title="{nama}, detik {i * lebar}-{(i + 1) * lebar}: {ket}"></i>')
+    skala = "".join(f'<i class="l{n}"></i>' for n in range(5))
+    return (f'<div class="kisi"><div class="judul">Riwayat saklar dan kehadiran pejalan</div>'
+            f'<div class="gulir"><div class="petak" style="--n:{kolom}">{"".join(sel)}</div></div>'
+            f'<div class="kaki"><span>1 kotak = {lebar} detik</span>'
+            f'<span class="skala">Jarang {skala} Sering</span></div></div>')
+
+
 def tampilkan(rows, key):
     """Semua visualisasi input & output dari daftar sampel."""
     df, r = pd.DataFrame(rows), rows[-1]
@@ -289,9 +328,7 @@ def tampilkan(rows, key):
     for col, (label, kunci) in zip(cols, [("Saklar A", "sw_a"), ("Saklar B", "sw_b"),
                                           ("Pejalan di A", "occ_a"), ("Pejalan di B", "occ_b")]):
         col.metric(label, "🟢 ON" if r[kunci] else "⚫ OFF")
-    grafik(px.line(df, x="waktu", y=["sw_a", "occ_a", "sw_b", "occ_b"], line_shape="hv",
-                   title="Riwayat saklar dan kehadiran pejalan (1 = aktif)",
-                   color_discrete_sequence=["#38bdf8", "#7dd3fc", "#fb923c", "#fdba74"]), "digital")
+    st.markdown(kisi_html(df), unsafe_allow_html=True)
 
 
 def riwayat(storage, key):
